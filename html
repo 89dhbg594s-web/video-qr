@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+
+    #audioBtn {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 18px 32px;
+      font-size: 18px;
+      background: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+
+  <iframe
+    id="video"
+    src="https://www.youtube.com/embed/6gechYZ5ZSY?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+  ></iframe>
+
+  <button id="audioBtn" onclick="enableAudio()">🔊 ATTIVA AUDIO</button>
+
+  <script>
+    function enableAudio() {
+      const iframe = document.getElementById("video");
+
+      // ricarica il video senza mute
+      iframe.src = "https://www.youtube.com/embed/6gechYZ5ZSY?autoplay=1&playsinline=1";
+
+      // nasconde il bottone
+      document.getElementById("audioBtn").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
